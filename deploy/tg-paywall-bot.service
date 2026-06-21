@@ -1,0 +1,21 @@
+[Unit]
+Description=tg-paywall-bot (Telegram paid-channel bot)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=botuser
+WorkingDirectory=/opt/tg-paywall-bot
+# uv is installed in the botuser home; use an absolute path so systemd finds it
+ExecStart=/home/botuser/.local/bin/uv run python -m app.main
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=/opt/tg-paywall-bot
+Restart=always
+RestartSec=5
+# basic hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

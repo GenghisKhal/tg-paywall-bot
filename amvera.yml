@@ -1,0 +1,12 @@
+meta:
+  environment: docker
+  toolchain:
+    name: docker
+
+build:
+  dockerfile: Dockerfile
+
+run:
+  # app/main.py runs uvicorn /health here; lets Amvera health-check the bot.
+  containerPort: 8080
+  persistenceMount: /data
